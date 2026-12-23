@@ -100,3 +100,67 @@ const S=[
 ];
 
 const P=[
+    {te:'Ancient Scroll • Edessa, 3rd Century',tie:'The Hymn of the Pearl',tr:'Древний свиток • Эдесса, III век',tir:'Песнь о Жемчужине',a:'p1.mp3',
+   he:S[0]+'<div class="txt" style="text-align:center;font-style:italic">«Inspired by Syriac Manuscript Add. MS 14645 in the British Library. Press play to hear the author’s voice accompanied by the sea & pearls.»</div>',
+   hr:S[0]+'<div class="txt" style="text-align:center;font-style:italic">«По мотивам сирийской рукописи Add. MS 14645 из Британской библиотеки. Нажмите кнопку озвучки, чтобы услышать голос автора под шум моря и жемчужин.»</div>'},
+  {te:'Page I • The Father’s House',tie:'The Robe of Light',tr:'Страница I • Дом Отца',tir:'Сияющее одеяние',a:'p4.mp3',
+   he:S[1]+'<div class="txt">When I was still a young <span class="w" data-k="malka" onclick="tr(this)">מַלְכָּא</span> in my Father’s kingdom, my parents gently took off my glittering <span class="w" data-k="levusha" onclick="tr(this)">לְבוּשָׁא</span> and said: “When you return bearing the one pearl, you shall wear this light once more.”</div>',
+   hr:S[1]+'<div class="txt">Когда я был ещё юным <span class="w" data-k="malka" onclick="tr(this)">מַלְכָּא</span> в царстве отца моего, родители сняли с меня моё сияющее <span class="w" data-k="levusha" onclick="tr(this)">לְבוּשָׁא</span> и сказали: «Когда вернёшься с одной жемчужиной, ты снова облечёшься в этот свет».</div>'},
+  {te:'Page II • The Distant Journey',tie:'Beyond the Deep Sea',tr:'Страница II • Дальнее странствие',tir:'За глубоким морем',a:'p2.mp3',
+   he:S[2]+'<div class="txt">I set out upon a long <span class="w" data-k="orkha" onclick="tr(this)">אוֹרְחָא</span> — across foreign borders, beyond the deep <span class="w" data-k="yamma" onclick="tr(this)">יַמָּא</span>. Amid the noise of a strange land I fell asleep and forgot who I was and why I had come.</div>',
+   hr:S[2]+'<div class="txt">Я отправился в дальний <span class="w" data-k="orkha" onclick="tr(this)">אוֹרְחָא</span> — через чужие земли, за глубокое <span class="w" data-k="yamma" onclick="tr(this)">יַמָּא</span>. В суете чужого края я уснул и забыл, кто я и зачем пришёл.</div>'},
+  {te:'Page III • Awakening & Return',tie:'The Letter Like a Bird',tr:'Страница III • Возвращение',tir:'Письмо, похожее на птицу',a:'p3.mp3',
+   he:S[3]+'<div class="txt">Yet at home I was remembered. An <span class="w" data-k="iggarta" onclick="tr(this)">אִגַּרְתָּא</span> flew to me like a white bird and spoke with the voice of love. I awoke, descended into the deep, claimed the precious <span class="w" data-k="marganita" onclick="tr(this)">מַרְגָּנִיתָא</span>, and returned home.</div>',
+   hr:S[3]+'<div class="txt">Но дома обо мне помнили. Ко мне прилетело <span class="w" data-k="iggarta" onclick="tr(this)">אִגַּרְתָּא</span>, похожее на белую птицу. Я проснулся, взял драгоценную <span class="w" data-k="marganita" onclick="tr(this)">מַרְגָּנִיתָא</span> и вернулся домой.</div>'}
+];
+
+function listen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,o=document.getElementById('mres');
+  if(!SR){o.textContent=lang==='en'?'Use Chrome / Safari for mic':'Микрофон работает в Chrome / Safari';return;}
+  const r=new SR();r.lang='he-IL';
+  o.textContent=lang==='en'?'Listening...':'Слушаю...';
+  r.onresult=function(e){o.textContent=(lang==='en'?'✦ Heard: «':'✦ Услышано: «')+e.results[0][0].transcript+'»';};
+  r.onerror=function(){o.textContent=lang==='en'?'Allow mic access':'Разрешите микрофон';};
+  r.start();
+}
+
+function tr(el){
+  const k=el.dataset.k,d=W[k];
+  el.innerHTML=d.s;
+  const i=document.getElementById('info');
+  i.innerHTML='<div class="syr">'+d.syr+'</div><b>'+d.ar+'</b>'+(lang==='en'?d.d_en:d.d_ru)+'<br><button class="mic" onclick="listen()">'+(lang==='en'?'🎤 Pronounce Aramaic Word':'🎤 Произнести слово')+'</button><div class="mres" id="mres"></div>';
+  i.style.display='block';
+  play(k+'.mp3');
+}
+
+function render(){
+  const p=P[cur];
+  const amb=lang==='en'?(seaOn?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls: OFF'):(seaOn?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг: ВЫКЛ');
+  document.getElementById('sheet').innerHTML=
+    '<div>'+
+      '<div class="top">'+
+        '<button class="amb '+(seaOn?'on':'')+'" onclick="toggleSea()">'+amb+'</button>'+
+        '<div>'+
+          '<button class="lbtn '+(lang==='en'?'act':'')+'" onclick="lang=\'en\';render()">EN</button>'+
+          '<button class="lbtn '+(lang==='ru'?'act':'')+'" onclick="lang=\'ru\';render()">RU</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="tag">'+(lang==='en'?p.te:p.tr)+'</div>'+
+      '<h2>'+(lang==='en'?p.tie:p.tir)+'</h2>'+
+      '<button class="voice" onclick="play(\''+p.a+'\')">'+(lang==='en'?'▶ Listen to Author’s Voice':'▶ Слушать страницу голосом автора')+'</button>'+
+      (lang==='en'?p.he:p.hr)+
+      '<div class="info" id="info"></div>'+
+    '</div>'+
+    '<div class="nav">'+
+      '<button class="nbtn" onclick="move(-1)" '+(cur===0?'disabled':'')+'>'+(lang==='en'?'← Prev':'← Назад')+'</button>'+
+      '<span class="pg">'+(lang==='en'?'Page '+(cur+1)+' of '+P.length:'Страница '+(cur+1)+' из '+P.length)+'</span>'+
+      '<button class="nbtn" onclick="move(1)" '+(cur===P.length-1?'disabled':'')+'>'+(lang==='en'?'Next →':'Вперёд →')+'</button>'+
+    '</div>';
+}
+
+function move(d){cur+=d;render();}
+render();
+</script>
+</body>
+</html>
+
