@@ -100,3 +100,16 @@ function render() {
       <h2>${p.title}</h2>
       <button class="voice" onclick="play('${p.audio}')">▶ Слушать страницу голосом автора</button>
       ${p.html}
+      <div class="info" id="info"></div>
+    </div>
+    <div class="nav">
+      <button class="nbtn" onclick="move(-1)" ${cur===0?'disabled':''}>← Назад</button>
+      <span class="pg">Страница ${cur+1} из ${pages.length}</span>
+      <button class="nbtn" onclick="move(1)" ${cur===pages.length-1?'disabled':''}>Вперёд →</button>
+    </div>`;
+}
+function move(d) { cur += d; render(); }
+render();
+</script>
+</body>
+</html>
