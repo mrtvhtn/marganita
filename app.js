@@ -120,3 +120,27 @@ function render(){
       return '<div class="tile" onclick="guess(\''+w.id+'\')"><div style="color:#ffe08a;font-size:18px">'+w.syr+' • '+w.ar+'</div><div style="font-size:11.5px;color:#cbb994">'+(en?'Root: ':'Корень: ')+w.root+'</div></div>';
     }).join('')+'</div></div>';
   } else {
+    body='<div class="card" style="border:1.5px solid #ffe08a">'+
+      '<div class="sub">'+(en?'Royal Scroll Certificate':'Именная грамота-свиток')+'</div>'+
+      '<h2 style="color:#ffe08a">✦ '+WORDS[5].syr+' • '+WORDS[5].ar+' ✦</h2>'+
+      '<p style="font-size:13.5px;color:#e8e0d0">'+(en?'Enter your name to inscribe and download your personal Pearl Keeper Scroll:':'Впишите ваше имя, чтобы создать и скачать именную пергаментную грамоту со свитком и жемчужиной:')+'</p>'+
+      '<input id="gname" placeholder="'+(en?'Your Name / Ваше имя':'Ваше имя / Your Name')+'" style="width:82%;padding:10px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:15px;text-align:center;margin-bottom:10px">'+
+      '<button class="voice" onclick="downloadScrollCert()">📜 '+(en?'Download Inscribed Scroll (JPG)':'Скачать именную грамоту-свиток')+'</button>'+
+      '<button class="pill" onclick="window.print()">🖨 '+(en?'Save as PDF':'Сохранить в PDF')+'</button>'+
+      '<div style="font-size:11.5px;color:#d9bc75;margin-top:12px">Marta Vakhtina • Atelier Lumière &amp; Mer • British Library MS Add. 14645</div>'+
+    '</div>';
+  }
+
+  var tabs=en?['1. Scroll','2. Words','3. Cryptex','4. Seal']:['1. Свиток','2. Слова','3. Криптекс','4. Грамота'];
+  document.getElementById('app').innerHTML=
+    '<div class="bar">'+
+      '<button class="pill '+(SEA_ON?'on':'')+'" onclick="toggleSea()">'+(en?(SEA_ON?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls'):(SEA_ON?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг'))+'</button>'+
+      '<button class="pill" onclick="openInfo()">ℹ '+(en?'Curators':'Кураторам')+'</button>'+
+      '<div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div>'+
+    '</div>'+
+    '<div class="sub">'+(en?'British Library MS Add. 14645 • Interactive Heritage':'По мотивам рукописи Британской библиотеки Add. MS 14645')+'</div>'+
+    '<h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1>'+
+    '<div class="steps">'+tabs.map(function(t,i){return '<div class="st '+(STEP===i?'act':'')+'" onclick="STEP='+i+';render()">'+t+'</div>';}).join('')+'</div>'+
+    body;
+}
+render();
