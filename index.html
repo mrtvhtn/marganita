@@ -29,8 +29,13 @@
 </head>
 <body>
 <div class="book"><div class="sheet" id="sheet"></div></div>
-<audio id="pl"></audio>
 <script>
+let curAudio=null;
+function play(s){
+  if(curAudio){curAudio.pause();}
+  curAudio=new Audio(s+'?v='+Date.now());
+  curAudio.play().catch(()=>alert('Аудиофайл '+s+' ещё не загружен или заблокирован браузером'));
+}
 const W={
   malka:{ar:'מַלְכָּא • Малка́',syr:'ܡܠܟܐ',d:'Царь, Царевич — образ благородного происхождения души, помнящей свой дом.',s:'<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="2"><path d="M10 36 L14 16 L26 26 L32 10 L38 26 L50 16 L54 36 Z"/></svg>'},
   levusha:{ar:'לְבוּשָׁא • Левуша́',syr:'ܠܒܘܫܐ',d:'Сияющее одеяние — одежда из чистого света, знак целостности души.',s:'<svg viewBox="0 0 64 48" fill="none" stroke="#ffe08a" stroke-width="1.8"><path d="M32 6 L35 16 L46 19 L35 22 L32 32 L29 22 L18 19 L29 16 Z" fill="rgba(255,224,138,.25)"/></svg>'},
@@ -47,7 +52,6 @@ const pages=[
   {tag:'Страница III • Возвращение',title:'Письмо, похожее на птицу',a:'p3.m4a',h:'<div class="txt">Но дома обо мне помнили. Ко мне прилетело <span class="w" data-k="iggarta" onclick="tr(this)">אִגַּרְתָּא</span>, похожее на белую птицу. Я проснулся, взял драгоценную <span class="w" data-k="marganita" onclick="tr(this)">מַרְגָּנִיתָא</span> и вернулся домой.</div>'}
 ];
 let cur=0;
-function play(s){const p=document.getElementById('pl');p.src=s;p.play().catch(()=>{});}
 function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,o=document.getElementById('mres');if(!SR){o.textContent='Микрофон работает в Chrome / Safari';return;}const r=new SR();r.lang='he-IL';o.textContent='Слушаю...';r.onresult=e=>{o.textContent='✦ Услышано: «'+e.results[0][0].transcript+'»';};r.onerror=()=>{o.textContent='Разрешите микрофон в браузере';};r.start();}
 function tr(el){const k=el.dataset.k,d=W[k];el.innerHTML=d.s;const i=document.getElementById('info');i.innerHTML='<div class="syr">'+d.syr+'</div><b>'+d.ar+'</b>'+d.d+'<br><button class="mic" onclick="listen()">🎤 Произнести слово</button><div class="mres" id="mres"></div>';i.style.display='block';play(k+'.m4a');}
 function render(){const p=pages[cur];document.getElementById('sheet').innerHTML='<div><div class="tag">'+p.tag+'</div><h2>'+p.title+'</h2><button class="voice" onclick="play(\''+p.a+'\')">▶ Слушать страницу голосом автора</button>'+p.h+'<div class="info" id="info"></div></div><div class="nav"><button class="nbtn" onclick="move(-1)" '+(cur===0?'disabled':'')+'>← Назад</button><span class="pg">Страница '+(cur+1)+' из '+pages.length+'</span><button class="nbtn" onclick="move(1)" '+(cur===pages.length-1?'disabled':'')+'>Вперёд →</button></div>';}
