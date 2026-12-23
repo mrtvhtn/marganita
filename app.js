@@ -77,3 +77,52 @@ function unlock(ar){
   if(Q_IDX<WLIST.length-1){Q_IDX++;} else {STEP=2;}
   render();
 }
+var ART=[
+  '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><circle cx="180" cy="24" r="12" fill="none" stroke="#ffe08a" stroke-width="1.3"/><path d="M168 19 L173 10 L180 17 L187 10 L192 19 Z" fill="#ffe08a"/><path d="M150 105 C155 68, 205 68, 210 105" fill="rgba(255,224,138,.2)" stroke="#ffe08a" stroke-width="1.5"/><circle cx="180" cy="54" r="10" fill="none" stroke="#ffe08a" stroke-width="1.5"/><circle cx="95" cy="26" r="2" fill="#ffe08a"/><circle cx="265" cy="24" r="2" fill="#ffe08a"/></svg><div class="cap">The Young Prince Under the Stars in His Father’s Kingdom</div></div>',
+  '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><path d="M10 46 Q60 32 110 46 T210 46 T310 46 T360 46" fill="none" stroke="#d9bc75" stroke-width="1.6"><animateTransform attributeName="transform" type="translate" values="-8 0;8 0;-8 0" dur="4s" repeatCount="indefinite"/></path><path d="M10 66 Q60 52 110 66 T210 66 T310 66 T360 66" fill="none" stroke="#d9bc75" stroke-opacity=".6" stroke-width="1.4"><animateTransform attributeName="transform" type="translate" values="8 0;-8 0;8 0" dur="5s" repeatCount="indefinite"/></path><circle cx="180" cy="92" r="8.5" fill="#fff8e7" stroke="#ffe08a" stroke-width="2"/><path d="M156 96 Q180 110 204 96" fill="none" stroke="#ffe08a" stroke-width="1.4"/></svg><div class="cap">Waves of the Nocturnal Sea Guarding the Pearl</div></div>',
+  '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" repeatCount="indefinite"/><path d="M115 48 Q155 15 180 44 Q205 15 245 48" fill="none" stroke="#fff8e7" stroke-width="2.2"/><rect x="164" y="49" width="32" height="17" rx="2" fill="#dfc599" stroke="#ffe08a" stroke-width="1.3"/><circle cx="180" cy="57" r="2.5" fill="#9c2b1b"/></g><path d="M40 96 Q180 80 320 96" fill="none" stroke="#d9bc75" stroke-opacity=".5" stroke-width="1.3"/></svg><div class="cap">The White Bird Flying with the Awakening Scroll</div></div>'
+];
+
+function downloadScrollCert(){
+  var name=(document.getElementById('gname').value||'Keeper of the Pearl').trim();
+  var c=document.createElement('canvas'); c.width=1200; c.height=1600; var x=c.getContext('2d');
+  x.fillStyle='#070e1a'; x.fillRect(0,0,1200,1600);
+  x.fillStyle='#52351e'; x.strokeStyle='#d9bc75'; x.lineWidth=4;
+  x.fillRect(90,90,1020,44); x.strokeRect(90,90,1020,44); x.fillRect(90,1466,1020,44); x.strokeRect(90,1466,1020,44);
+  var g=x.createLinearGradient(120,134,1080,1466); g.addColorStop(0,'#efe0c4'); g.addColorStop(0.5,'#dfc599'); g.addColorStop(1,'#cbb082');
+  x.fillStyle=g; x.fillRect(125,134,950,1332); x.strokeStyle='#8c6239'; x.lineWidth=3; x.strokeRect(150,160,900,1280);
+  x.fillStyle='rgba(92,62,34,0.12)'; x.font='30px serif'; x.textAlign='center';
+  var orig=['ܟܕ ܛܠܝܐ ܗܘܝܬ ܒܒܝܬ ܐܒܝ','ܘܒܡܠܟܘܬܗ ܢܦܫܝ ܢܝܚܐ ܗܘܬ','ܡܪܓܢܝܬܐ ܚܕܐ ܕܒܝܡܐ','ܘܐܬܬ ܐܓܪܬܐ ܐܝܟ ܢܫܪܐ ܘܦܪܚܬ'];
+  for(var r=0;r<18;r++){ x.fillText(orig[r%4],600,220+r*68); }
+  x.strokeStyle='#7c2818'; x.lineWidth=4;
+  x.beginPath(); x.moveTo(490,340); x.bezierCurveTo(510,240,690,240,710,340); x.bezierCurveTo(660,390,540,390,490,340); x.stroke();
+  var pg=x.createRadialGradient(590,315,5,600,325,38); pg.addColorStop(0,'#ffffff'); pg.addColorStop(1,'#e6d5b8');
+  x.fillStyle=pg; x.beginPath(); x.arc(600,325,36,0,Math.PI*2); x.fill(); x.stroke();
+  x.fillStyle='#5c3e22'; x.font='26px Georgia,serif'; x.fillText('BRITISH LIBRARY MS ADD. 14645 • HERITAGE SCROLL',600,450);
+  x.fillStyle='#7c2818'; x.font='bold 52px serif'; x.fillText('ܡܪܓܢܝܬܐ  •  מַרְגָּנִיתָא',600,540);
+  x.fillStyle='#2c1a0e'; x.font='bold 46px Georgia,serif'; x.fillText('CERTIFICATE OF THE PEARL KEEPER',600,630);
+  x.font='italic 30px Georgia,serif'; x.fillStyle='#4a3219'; x.fillText('This ancient scroll is hereby inscribed for',600,720);
+  x.fillStyle='#7c2818'; x.font='bold 58px Georgia,serif'; x.fillText(name,600,820);
+  x.strokeStyle='#8c6239'; x.lineWidth=2; x.beginPath(); x.moveTo(300,845); x.lineTo(900,845); x.stroke();
+  x.fillStyle='#2c1a0e'; x.font='28px Georgia,serif'; x.fillText('For awakening the Classical Syriac-Aramaic roots',600,930); x.fillText('and completing the living mystery of',600,975);
+  x.font='italic bold 34px Georgia,serif'; x.fillText('«The Hymn of the Pearl» (Edessa, 3rd Century CE)',600,1035);
+  x.fillStyle='#5c3e22'; x.font='24px Georgia,serif'; x.fillText('Author, Voice & Concept: Marta Vakhtina',600,1260); x.fillText('Atelier Lumière & Mer • 2026',600,1300);
+  var a=document.createElement('a'); a.download='Hymn_of_the_Pearl_Scroll_'+name.replace(/\s+/g,'_')+'.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click();
+}
+
+function render(){
+  var en=LANG==='en', app=document.getElementById('app');
+  if(!OPENED){
+    app.innerHTML='<div style="text-align:center;padding:20px 8px"><div class="sub">British Library Syriac MS Add. 14645 • 3rd Century CE</div><h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1><p style="font-size:13.5px;color:#d9c49e;font-style:italic">'+(en?'Touch the sealed parchment scroll to unroll the ancient story':'Прикоснитесь к запечатанному свитку, чтобы развернуть древнюю притчу')+'</p><div onclick="openScroll()" style="cursor:pointer;margin:20px auto;max-width:340px"><svg viewBox="0 0 360 140" style="width:100%;display:block"><rect x="30" y="36" width="300" height="68" rx="14" fill="#dfc599" stroke="#8c6239" stroke-width="2"/><rect x="16" y="28" width="18" height="84" rx="7" fill="#52351e" stroke="#d9bc75" stroke-width="1.5"/><rect x="326" y="28" width="18" height="84" rx="7" fill="#52351e" stroke="#d9bc75" stroke-width="1.5"/><rect x="166" y="35" width="28" height="70" fill="#7c2818"/><circle cx="180" cy="70" r="20" fill="#d9bc75" stroke="#fff8e7" stroke-width="2"/><text x="180" y="75" text-anchor="middle" fill="#362010" font-size="13" font-family="serif">ܡܪܓܢܝܬܐ</text></svg><div class="voice" style="display:inline-block">'+(en?'✦ Unroll the Ancient Scroll ✦':'✦ Развернуть древний свиток ✦')+'</div></div><div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div></div>';
+    return;
+  }
+  var unrolled='<div class="scene"><svg viewBox="0 0 360 145" style="width:100%;display:block"><rect x="24" y="6" width="312" height="133" rx="4" fill="#dfc599" stroke="#7d5630" stroke-width="1.5"/><rect x="11" y="3" width="16" height="139" rx="6" fill="#52351e" stroke="#d9bc75"/><rect x="333" y="3" width="16" height="139" rx="6" fill="#52351e" stroke="#d9bc75"/><text x="180" y="32" text-anchor="middle" fill="#362010" font-size="14.5" font-family="serif">ܟܕ ܛܠܝܐ ܗܘܝܬ ܒܒܝܬ ܐܒܝ</text><text x="180" y="60" text-anchor="middle" fill="#362010" font-size="14.5" font-family="serif">ܘܒܡܠܟܘܬܗ ܢܦܫܝ ܢܝܚܐ ܗܘܬ</text><text x="180" y="90" text-anchor="middle" fill="#7c2818" font-size="15.5" font-weight="bold" font-family="serif">ܡܪܓܢܝܬܐ ܚܕܐ ܕܒܝܡܐ</text><text x="180" y="118" text-anchor="middle" fill="#362010" font-size="14.5" font-family="serif">ܘܐܬܬ ܐܓܪܬܐ ܐܝܟ ܢܫܪܐ ܘܦܪܚܬ</text></svg><div class="cap">Unrolled Syriac Parchment • III Century CE</div></div>';
+  var body='';
+  if(STEP===0){
+    var p=PAGES[PG];
+    body=(PG===0?unrolled:'')+ART[PG]+'<div class="card"><div class="sub">'+(en?p.te:p.tr)+'</div><h2 style="color:#ffe08a;margin:4px 0;font-weight:normal">'+(en?p.ti_en:p.ti_ru)+'</h2><button class="voice" onclick="play(\''+p.a+'\')">'+(en?'▶ Listen to Author’s Voice &amp; Sea':'▶ Слушать страницу голосом автора')+'</button><div id="astat" style="font-size:11px;color:#cbb994;margin-bottom:6px"></div><div class="txt">'+(en?p.he:p.hr)+'</div><div class="card" id="wbox" style="display:none;background:#070e1a"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><button class="pill" onclick="PG--;render()" '+(PG===0?'disabled style="opacity:.3"':'')+'>'+(en?'← Prev':'← Назад')+'</button><span style="font-size:12px;color:#9e864c">'+(PG+1)+' / '+PAGES.length+'</span>'+(PG<PAGES.length-1?'<button class="pill" onclick="PG++;render()">'+(en?'Next →':'Вперёд →')+'</button>':'<button class="voice" style="margin:0" onclick="STEP=1;render()">'+(en?'Open Cryptex →':'Открыть Криптекс →')+'</button>')+'</div></div>';
+  } else if(STEP===1){
+    var q=WLIST[Q_IDX];
+    var rings=WLIST.map(function(w){var ok=FOUND[w.ar];return '<span style="display:inline-block;padding:4px 8px;margin:2px;border-radius:6px;border:1px solid '+(ok?'#a8e6cf':'#c9a654')+';color:'+(ok?'#a8e6cf':'#ffe08a')+'">'+(ok?w.syr:'?')+'</span>';}).join('');
+    body='<div class="card"><div class="sub">'+(en?'Guided Syriac Cryptex • Seal '+(Q_IDX+1)+' of 6':'Безошибочный Криптекс • Печать '+(Q_IDX+1)+' из 6')+'</div><div>'+rings+'</div><div style="margin:10px 0">'+q.svg+'</div><p style="font-size:13.5px">'+(en?q.de:q.dr)+'</p><button class="pill" onclick="HINT_ON=true;render()">'+(en?'✦ Reveal Golden Key':'✦ Подсветить верный ключ')+'</button><div class="grid">'+WLIST.map(function(w){var match=w.ar===q.ar;return '<div class="tile" style="'+(HINT_ON&&match?'border:2px solid #a8e6cf;box-shadow:0 0 14px rgba(168,230,207,.4)':'')+'" onclick="'+(match?'unlock(\''+w.ar+'\')':'HINT_ON=true;render()')+'"><div style="color:#ffe08a;font-size:18px">'+w.syr+' • '+w.ar+'</div><div style="font-size:11px;color:#cbb994">Root: '+w.root+'</div></div>';}).join('')+'</div></div>';
+  } else {
