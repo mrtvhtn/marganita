@@ -1,3 +1,4 @@
+var Q_IDX=0, GUEST='';
 function startSea(){
   if(SEA_ON)return;
   if(!ACTX){
@@ -15,13 +16,13 @@ function startSea(){
   CHIME=setInterval(function(){if(!SEA_ON||!ACTX)return;var o=ACTX.createOscillator(),g=ACTX.createGain();o.type='sine';o.frequency.value=n[Math.floor(Math.random()*n.length)];g.gain.setValueAtTime(0.0001,ACTX.currentTime);g.gain.exponentialRampToValueAtTime(0.022,ACTX.currentTime+0.15);g.gain.exponentialRampToValueAtTime(0.0001,ACTX.currentTime+2.8);o.connect(g);g.connect(ACTX.destination);o.start();o.stop(ACTX.currentTime+2.9);},2800);
 }
 function toggleSea(){if(!SEA_ON){startSea();}else{SEA_ON=false;clearInterval(CHIME);if(SEA_GAIN)SEA_GAIN.gain.value=0.0001;}render();}
-function play(s){startSea();render();if(CUR_AUDIO)CUR_AUDIO.pause();CUR_AUDIO=new Audio(s+'?v='+Date.now());CUR_AUDIO.play().catch(function(){alert(LANG==='en'?'Track '+s+' is ready for upload':'Запись '+s+' ещё не загружена');});}
+function play(s){startSea();render();if(CUR_AUDIO)CUR_AUDIO.pause();CUR_AUDIO=new Audio(s+'?v='+Date.now());CUR_AUDIO.play().catch(function(){});}
 
 function openInfo(){
   var m=document.getElementById('mod'), b=document.getElementById('mbody');
   b.innerHTML=LANG==='en'
-    ?'<h3 style="color:#ffe08a;margin-top:0">ℹ Curatorial &amp; Pedagogical Note</h3><p><b>Manuscript Source:</b> Inspired by the <i>Hymn of the Pearl</i> preserved in the 10th-century Syriac codex <b>British Library Add. MS 14645</b> (composed in Edessa, 3rd century CE).</p><p><b>Methodology:</b> Combines K. D. Ushinsky’s living-story pedagogy with sensory acoustic immersion (sea &amp; pearl harmonics) and direct visual transformation of Classical Syriac-Aramaic roots.</p><button class="voice" onclick="document.getElementById(\'mod\').style.display=\'none\'">Close</button>'
-    :'<h3 style="color:#ffe08a;margin-top:0">ℹ Для кураторов и педагогов</h3><p><b>Рукописный источник:</b> По мотивам сирийско-арамейской <i>«Песни о Жемчужине»</i> из кодекса X века <b>British Library Add. MS 14645</b> (Эдесса, III век н. э.).</p><p><b>Методика:</b> Педагогика живого образа К. Д. Ушинского, акустическое погружение (шум моря и жемчужные переливы) и превращение древних корней в зримые символы.</p><button class="voice" onclick="document.getElementById(\'mod\').style.display=\'none\'">Понятно</button>';
+    ?'<h3 style="color:#ffe08a;margin-top:0">ℹ Curatorial &amp; Pedagogical Note</h3><p><b>Manuscript Source:</b> Inspired by the <i>Hymn of the Pearl</i> preserved in the 10th-century Syriac codex <b>British Library Add. MS 14645</b> (Edessa, 3rd century CE).</p><p><b>Methodology:</b> Combines K. D. Ushinsky’s living-story pedagogy with sensory acoustic immersion (sea &amp; pearl harmonics), visual root transformation, and a Syriac-Aramaic cryptex challenge.</p><button class="voice" onclick="document.getElementById(\'mod\').style.display=\'none\'">Close</button>'
+    :'<h3 style="color:#ffe08a;margin-top:0">ℹ Для кураторов и педагогов</h3><p><b>Рукописный источник:</b> По мотивам сирийско-арамейской <i>«Песни о Жемчужине»</i> из кодекса X века <b>British Library Add. MS 14645</b> (Эдесса, III век н. э.).</p><p><b>Методика:</b> Педагогика живого образа К. Д. Ушинского, акустическое погружение (шум моря и жемчужные переливы) и интерактивный криптекс древних корней.</p><button class="voice" onclick="document.getElementById(\'mod\').style.display=\'none\'">Понятно</button>';
   m.style.display='block';
 }
 
@@ -34,14 +35,67 @@ function showWord(idx){
 
 function mic(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition, o=document.getElementById('mres');
-  if(!SR){o.textContent=LANG==='en'?'Use Chrome / Safari for microphone':'Микрофон работает в Chrome / Safari';return;}
+  if(!SR){o.textContent=LANG==='en'?'Use Chrome / Safari for mic':'Микрофон работает в Chrome / Safari';return;}
   var r=new SR();r.lang='he-IL';o.textContent=LANG==='en'?'Listening...':'Слушаю...';
   r.onresult=function(e){o.textContent=(LANG==='en'?'✦ Heard: «':'✦ Услышано: «')+e.results[0][0].transcript+'»';};
-  r.onerror=function(){o.textContent=LANG==='en'?'Please allow microphone access':'Разрешите доступ к микрофону';};
+  r.onerror=function(){o.textContent=LANG==='en'?'Allow mic access':'Разрешите микрофон';};
   r.start();
 }
 
-function pick(id){FOUND[id]=true;play(id+'.mp3');render();}
+function guess(id){
+  var target=WORDS[Q_IDX];
+  if(id===target.id){
+    FOUND[id]=true; play(id+'.mp3');
+    if(Q_IDX<WORDS.length-1){Q_IDX++;} else {STEP=3;}
+    render();
+  } else {
+    var msg=document.getElementById('cmsg');
+    if(msg) msg.textContent=LANG==='en'?'✦ Look closely at the symbol and root, try again...':'✦ Присмотритесь к символу и корню, попробуйте ещё раз...';
+  }
+}
+
+function downloadScrollCert(){
+  var name=(document.getElementById('gname').value||'Keeper of the Pearl').trim();
+  var c=document.createElement('canvas'); c.width=1200; c.height=1600;
+  var x=c.getContext('2d');
+  x.fillStyle='#070e1a'; x.fillRect(0,0,1200,1600);
+  // Валики древнего свитка сверху и снизу
+  x.fillStyle='#52351e'; x.strokeStyle='#d9bc75'; x.lineWidth=4;
+  x.fillRect(90,90,1020,44); x.strokeRect(90,90,1020,44);
+  x.fillRect(90,1466,1020,44); x.strokeRect(90,1466,1020,44);
+  // Пергамент свитка
+  var g=x.createLinearGradient(120,134,1080,1466);
+  g.addColorStop(0,'#efe0c4'); g.addColorStop(0.5,'#dfc599'); g.addColorStop(1,'#cbb082');
+  x.fillStyle=g; x.fillRect(125,134,950,1332);
+  x.strokeStyle='#8c6239'; x.lineWidth=3; x.strokeRect(150,160,900,1280);
+  // Сияющая жемчужина в раковине наверху свитка
+  x.strokeStyle='#7c2818'; x.lineWidth=4;
+  x.beginPath(); x.moveTo(490,340); x.bezierCurveTo(510,240,690,240,710,340); x.bezierCurveTo(660,390,540,390,490,340); x.stroke();
+  var pg=x.createRadialGradient(590,315,5,600,325,38);
+  pg.addColorStop(0,'#ffffff'); pg.addColorStop(1,'#e6d5b8');
+  x.fillStyle=pg; x.beginPath(); x.arc(600,325,36,0,Math.PI*2); x.fill(); x.stroke();
+  // Текст грамоты
+  x.fillStyle='#5c3e22'; x.font='26px Georgia,serif'; x.textAlign='center';
+  x.fillText('BRITISH LIBRARY MS ADD. 14645 • HERITAGE SCROLL',600,450);
+  x.fillStyle='#7c2818'; x.font='bold 52px serif';
+  x.fillText('ܡܪܓܢܝܬܐ  •  מַרְגָּנִיתָא',600,540);
+  x.fillStyle='#2c1a0e'; x.font='bold 46px Georgia,serif';
+  x.fillText('CERTIFICATE OF THE PEARL KEEPER',600,630);
+  x.font='italic 30px Georgia,serif'; x.fillStyle='#4a3219';
+  x.fillText('This ancient scroll is hereby inscribed for',600,720);
+  x.fillStyle='#7c2818'; x.font='bold 58px Georgia,serif';
+  x.fillText(name,600,820);
+  x.strokeStyle='#8c6239'; x.lineWidth=2; x.beginPath(); x.moveTo(300,845); x.lineTo(900,845); x.stroke();
+  x.fillStyle='#2c1a0e'; x.font='28px Georgia,serif';
+  x.fillText('For awakening the Classical Syriac-Aramaic roots',600,930);
+  x.fillText('and completing the living mystery of',600,975);
+  x.font='italic bold 34px Georgia,serif';
+  x.fillText('«The Hymn of the Pearl» (Edessa, 3rd Century CE)',600,1035);
+  x.fillStyle='#5c3e22'; x.font='24px Georgia,serif';
+  x.fillText('Author, Voice & Concept: Marta Vakhtina',600,1260);
+  x.fillText('Atelier Lumière & Mer • 2026',600,1300);
+  var a=document.createElement('a'); a.download='Hymn_of_the_Pearl_Scroll_'+name.replace(/\s+/g,'_')+'.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click();
+}
 
 function render(){
   var en=LANG==='en', cnt=Object.keys(FOUND).length;
@@ -57,25 +111,12 @@ function render(){
       return '<div class="tile" onclick="showWord('+idx+')">'+w.svg+'<div style="color:#ffe08a;font-size:18px">'+w.ar+'</div><div style="font-size:12px;color:#cbb994">'+w.tr+'</div></div>';
     }).join('')+'</div><div class="card" id="wcard" style="display:none"></div>';
   } else if(STEP===2){
-    body='<p style="text-align:center;font-size:14px">'+(en?'Gather all 6 sacred symbols of the Prince’s memory ('+cnt+' / 6):':'Соберите все 6 символов памяти юного Принца ('+cnt+' / 6):')+'</p><div class="grid">'+WORDS.map(function(w){
-      var ok=FOUND[w.id];
-      return '<div class="tile" style="'+(ok?'border-color:#a8e6cf;background:rgba(168,230,207,.12)':'')+'" onclick="pick(\''+w.id+'\')">'+w.svg+'<div style="color:#ffe08a;font-size:16px">'+(ok?'✦ '+w.tr:w.ar)+'</div></div>';
-    }).join('')+'</div>'+(cnt===6?'<button class="voice" onclick="STEP=3;render()">'+(en?'Open Royal Seal →':'Открыть Грамоту Хранителя →')+'</button>':'');
+    var q=WORDS[Q_IDX];
+    var rings=WORDS.map(function(w,i){
+      var unlocked=FOUND[w.id];
+      return '<span style="display:inline-block;padding:4px 8px;margin:2px;border-radius:6px;border:1px solid '+(unlocked?'#a8e6cf':'#c9a654')+';background:'+(i===Q_IDX?'rgba(201,166,84,.3)':'rgba(0,0,0,.3)')+';color:'+(unlocked?'#a8e6cf':'#ffe08a')+';font-size:15px">'+(unlocked?w.syr:'?')+'</span>';
+    }).join('');
+    body='<div class="card"><div class="sub">'+(en?'Syriac-Aramaic Cryptex • Seal '+(Q_IDX+1)+' of 6':'Арамейский Криптекс • Печать '+(Q_IDX+1)+' из 6')+'</div><div style="margin:6px 0">'+rings+'</div><div style="margin:10px 0">'+q.svg+'</div><p style="font-size:13.5px;color:#f2ece1">'+(en?q.de:q.dr)+'</p><div id="cmsg" style="font-size:12px;color:#ffe08a;min-height:18px"></div><div class="grid">'+WORDS.map(function(w){
+      return '<div class="tile" onclick="guess(\''+w.id+'\')"><div style="color:#ffe08a;font-size:18px">'+w.syr+' • '+w.ar+'</div><div style="font-size:11.5px;color:#cbb994">'+(en?'Root: ':'Корень: ')+w.root+'</div></div>';
+    }).join('')+'</div></div>';
   } else {
-    body='<div class="card" style="border:1.5px solid #ffe08a"><div class="sub">'+(en?'Certificate of the Pearl Keeper':'Грамота Хранителя Жемчужины')+'</div><h2 style="color:#ffe08a">✦ '+WORDS[5].syr+' • '+WORDS[5].ar+' ✦</h2><p style="font-size:14px;line-height:1.7">'+(en?'Completed all 4 stages of <b>The Hymn of the Pearl</b> — interactive Syriac-Aramaic heritage experience based on <b>British Library MS Add. 14645</b>.':'Пройдены все 4 этапа интерактивной мистерии <b>«Песнь о Жемчужине»</b> по мотивам рукописи <b>British Library MS Add. 14645</b>.')+'</p><div style="font-size:12px;color:#d9bc75;margin-top:10px">Author, Voice &amp; Concept: <b>Marta Vakhtina</b> • Atelier Lumière &amp; Mer • 2026</div><button class="voice" onclick="FOUND={};STEP=0;render()">'+(en?'↻ Experience Again':'↻ Пройти заново')+'</button></div>';
-  }
-
-  var tabs=en?['1. Scroll','2. Words','3. Quest','4. Seal']:['1. Свиток','2. Слова','3. Квест','4. Грамота'];
-  document.getElementById('app').innerHTML=
-    '<div class="bar">'+
-      '<button class="pill '+(SEA_ON?'on':'')+'" onclick="toggleSea()">'+(en?(SEA_ON?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls'):(SEA_ON?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг'))+'</button>'+
-      '<button class="pill" onclick="openInfo()">ℹ '+(en?'Curators':'Кураторам')+'</button>'+
-      '<div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div>'+
-    '</div>'+
-    '<div class="sub">'+(en?'British Library MS Add. 14645 • Interactive Heritage':'По мотивам рукописи Британской библиотеки Add. MS 14645')+'</div>'+
-    '<h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1>'+
-    '<div class="steps">'+tabs.map(function(t,i){return '<div class="st '+(STEP===i?'act':'')+'" onclick="STEP='+i+';render()">'+t+'</div>';}).join('')+'</div>'+
-    body;
-}
-render();
-
