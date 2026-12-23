@@ -97,3 +97,53 @@ const scenes=[
   '<div class="scene"><svg viewBox="0 0 360 175" style="width:100%;display:block"><rect x="24" y="10" width="312" height="155" rx="4" fill="#dfc599" stroke="#7d5630" stroke-width="1.5"/><rect x="11" y="5" width="16" height="165" rx="6" fill="#52351e" stroke="#d9bc75"/><rect x="333" y="5" width="16" height="165" rx="6" fill="#52351e" stroke="#d9bc75"/><text x="180" y="38" text-anchor="middle" fill="#362010" font-size="15" font-family="serif">ܟܕ ܛܠܝܐ ܗܘܝܬ ܒܒܝܬ ܐܒܝ</text><text x="180" y="70" text-anchor="middle" fill="#362010" font-size="15" font-family="serif">ܘܒܡܠܟܘܬܗ ܢܦܫܝ ܢܝܚܐ ܗܘܬ</text><text x="180" y="102" text-anchor="middle" fill="#7c2818" font-size="16" font-weight="bold" font-family="serif">ܡܪܓܢܝܬܐ ܚܕܐ ܕܒܝܡܐ</text><text x="180" y="134" text-anchor="middle" fill="#362010" font-size="15" font-family="serif">ܘܐܬܬ ܐܓܪܬܐ ܐܝܟ ܢܫܪܐ ܘܦܪܚܬ</text><text x="180" y="157" text-anchor="middle" fill="#5c3e22" font-size="9.5" font-style="italic">British Library Syriac MS Add. 14645 • Edessa, 3rd Century CE</text></svg><div class="cap">Living Syriac-Aramaic Parchment (Estrangelo Script)</div></div>',
   '<div class="scene"><svg viewBox="0 0 360 125" style="width:100%;display:block"><circle cx="180" cy="28" r="13" fill="none" stroke="#ffe08a" stroke-width="1.4" class="float-anim"/><path d="M168 23 L173 13 L180 20 L187 13 L192 23 Z" fill="#ffe08a" class="float-anim"/><path d="M150 112 C155 72, 205 72, 210 112" fill="rgba(255,224,138,.18)" stroke="#ffe08a" stroke-width="1.5"/><circle cx="180" cy="58" r="11" fill="none" stroke="#ffe08a" stroke-width="1.5"/><circle cx="95" cy="30" r="2" fill="#ffe08a"/><circle cx="265" cy="26" r="2" fill="#ffe08a"/></svg><div class="cap">The Young Prince in His Father’s Kingdom</div></div>',
   '<div class="scene"><svg viewBox="0 0 360 125" style="width:100%;display:block"><g class="wave-anim"><path d="M-10 52 Q40 37 90 52 T190 52 T290 52 T390 52" fill="none" stroke="#d9bc75" stroke-width="1.6"/><path d="M-10 74 Q40 59 90 74 T190 74 T290 74 T390 74" fill="none" stroke="#d9bc75" stroke-opacity=".65" stroke-width="1.4"/></g><circle cx="180" cy="100" r="9" fill="#fff8e7" stroke="#ffe08a" stroke-width="2" class="float-anim"/><path d="M156 104 Q180 118 204 104" fill="none" stroke="#ffe08a" stroke-width="1.4"/></svg><div class="cap">The Deep Nocturnal Sea Guarding the Pearl</div></div>',
+'The White Bird Bearing the Awakening Scroll'
+];
+const pages=[
+{tag_en:'Ancient Scroll • Edessa, 3rd Century',title_en:'The Hymn of the Pearl',tag_ru:'Древний свиток • Эдесса, III век',title_ru:'Песнь о Жемчужине',a:'p1.mp3',
+h_en:scenes[0]+'«Inspired by Syriac Manuscript Add. MS 14645 in the British Library. Press play to hear the author’s voice accompanied by the sea & pearls, and touch any Aramaic word.»',
+h_ru:scenes[0]+'«По мотивам сирийской рукописи Add. MS 14645 из собрания Британской библиотеки. Нажмите кнопку озвучки, чтобы услышать голос автора под шум моря и жемчужин.»'},
+{tag_en:'Page I • The Father’s House',title_en:'The Robe of Light',tag_ru:'Страница I • Дом Отца',title_ru:'Сияющее одеяние',a:'p4.mp3',
+h_en:scenes[1]+'When I was still a young מַלְכָּא in my Father’s kingdom, my parents gently took off my glittering לְבוּשָׁא and said: “When you return bearing the one pearl, you shall wear this light once more.”',
+h_ru:scenes[1]+'Когда я был ещё юным מַלְכָּא в царстве отца моего, родители сняли с меня моё сияющее לְבוּשָׁא и сказали: «Когда вернёшься с одной жемчужиной, ты снова облечёшься в этот свет».'},
+{tag_en:'Page II • The Distant Journey',title_en:'Beyond the Deep Sea',tag_ru:'Страница II • Дальнее странствие',title_ru:'За глубоким морем',a:'p2.mp3',
+h_en:scenes[2]+'I set out upon a long אוֹרְחָא — across foreign borders, beyond the deep יַמָּא. Amid the noise of a strange land I fell asleep and forgot who I was and why I had come.',
+h_ru:scenes[2]+'Я отправился в дальний אוֹרְחָא — через чужие земли, за глубокое יַמָּא. В суете чужого края я уснул и забыл, кто я и зачем пришёл.'},
+{tag_en:'Page III • Awakening & Return',title_en:'The Letter Like a Bird',tag_ru:'Страница III • Возвращение',title_ru:'Письмо, похожее на птицу',a:'p3.mp3',
+h_en:scenes[3]+'Yet at home I was remembered. An אִגַּרְתָּא flew to me like a white bird and spoke with the voice of love. I awoke, descended into the deep, claimed the precious מַרְגָּנִיתָא, and returned home.',
+h_ru:scenes[3]+'Но дома обо мне помнили. Ко мне прилетело אִגַּרְתָּא, похожее на белую птицу. Я проснулся, взял драгоценную מַרְגָּנִיתָא и вернулся домой.'}
+];
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition, o=document.getElementById('mres');
+if(!SR){o.textContent=lang==='en'?'Microphone works in Chrome / Safari':'Микрофон работает в Chrome / Safari';return;}
+const r=new SR(); r.lang='he-IL';
+o.textContent=lang==='en'?'Listening...':'Слушаю...';
+r.onresult=e=>{o.textContent=(lang==='en'?'✦ Heard: «':'✦ Услышано: «')+e.results[0][0].transcript+'»';};
+r.onerror=()=>{o.textContent=lang==='en'?'Please allow microphone access':'Разрешите микрофон в браузере';};
+r.start();
+}
+function tr(el){
+const k=el.dataset.k, d=W[k];
+el.innerHTML=d.s;
+const i=document.getElementById('info');
+const desc=lang==='en'?d.d_en:d.d_ru;
+const btn=lang==='en'?'🎤 Pronounce Aramaic Word':'🎤 Произнести слово';
+i.innerHTML=''+d.syr+''+d.ar+''+desc+'
+'+btn+'';
+i.style.display='block';
+play(k+'.mp3');
+}
+function render(){
+const p=pages[cur];
+const tag=lang==='en'?p.tag_en:p.tag_ru;
+const title=lang==='en'?p.title_en:p.title_ru;
+const body=lang==='en'?p.h_en:p.h_ru;
+const vbtn=lang==='en'?'▶ Listen to Author’s Voice':'▶ Слушать страницу голосом автора';
+const prev=lang==='en'?'← Prev':'← Назад';
+const next=lang==='en'?'Next →':'Вперёд →';
+const pg=lang==='en'?'Page '+(cur+1)+' of '+pages.length:'Страница '+(cur+1)+' из '+pages.length;
+const amb=lang==='en'?(seaOn?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls: OFF'):(seaOn?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг: ВЫКЛ');
+document.getElementById('sheet').innerHTML=''+amb+'ENRU'+tag+''+title+''+vbtn+''+body+'<button class="nbtn" onclick="move(-1)" '+(cur===0?'disabled':'')+'>'+prev+''+pg+'<button class="nbtn" onclick="move(1)" '+(cur===pages.length-1?'disabled':'')+'>'+next+'';
+}
+function move(d){cur+=d;render();}
+render();
