@@ -126,3 +126,25 @@ function render(){
     var rings=WLIST.map(function(w){var ok=FOUND[w.ar];return '<span style="display:inline-block;padding:4px 8px;margin:2px;border-radius:6px;border:1px solid '+(ok?'#a8e6cf':'#c9a654')+';color:'+(ok?'#a8e6cf':'#ffe08a')+'">'+(ok?w.syr:'?')+'</span>';}).join('');
     body='<div class="card"><div class="sub">'+(en?'Guided Syriac Cryptex • Seal '+(Q_IDX+1)+' of 6':'Безошибочный Криптекс • Печать '+(Q_IDX+1)+' из 6')+'</div><div>'+rings+'</div><div style="margin:10px 0">'+q.svg+'</div><p style="font-size:13.5px">'+(en?q.de:q.dr)+'</p><button class="pill" onclick="HINT_ON=true;render()">'+(en?'✦ Reveal Golden Key':'✦ Подсветить верный ключ')+'</button><div class="grid">'+WLIST.map(function(w){var match=w.ar===q.ar;return '<div class="tile" style="'+(HINT_ON&&match?'border:2px solid #a8e6cf;box-shadow:0 0 14px rgba(168,230,207,.4)':'')+'" onclick="'+(match?'unlock(\''+w.ar+'\')':'HINT_ON=true;render()')+'"><div style="color:#ffe08a;font-size:18px">'+w.syr+' • '+w.ar+'</div><div style="font-size:11px;color:#cbb994">Root: '+w.root+'</div></div>';}).join('')+'</div></div>';
   } else {
+    body='<div class="card" style="border:1.5px solid #ffe08a">'+
+      '<div class="sub">'+(en?'Royal Scroll Certificate':'Именная грамота-свиток')+'</div>'+
+      '<h2 style="color:#ffe08a">✦ ܡܪܓܢܝܬܐ • מַרְגָּנִיתָא ✦</h2>'+
+      '<p style="font-size:13.5px">'+(en?'Enter your name to inscribe and download your personal Pearl Keeper Scroll:':'Впишите ваше имя, чтобы создать и скачать именную грамоту-свиток:')+'</p>'+
+      '<input id="gname" placeholder="'+(en?'Your Name / Ваше имя':'Ваше имя / Your Name')+'" style="width:82%;padding:10px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:15px;text-align:center;margin-bottom:10px"><br>'+
+      '<button class="voice" onclick="downloadScrollCert()">📜 '+(en?'Download Inscribed Scroll (JPG)':'Скачать именную грамоту-свиток')+'</button>'+
+      '<div style="font-size:11.5px;color:#d9bc75;margin-top:10px">Marta Vakhtina • Atelier Lumière &amp; Mer • British Library MS Add. 14645</div>'+
+    '</div>';
+  }
+  var tabs=en?['1. Story','2. Cryptex','3. Scroll Seal']:['1. История','2. Криптекс','3. Грамота'];
+  app.innerHTML=
+    '<div class="bar">'+
+      '<button class="pill '+(SEA_ON?'on':'')+'" onclick="toggleSea()">'+(en?(SEA_ON?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls'):(SEA_ON?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг'))+'</button>'+
+      '<button class="pill" onclick="openInfo()">ℹ '+(en?'Curators':'Кураторам')+'</button>'+
+      '<div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div>'+
+    '</div>'+
+    '<div class="sub">British Library MS Add. 14645 • Interactive Heritage</div>'+
+    '<h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1>'+
+    '<div class="steps" style="grid-template-columns:repeat(3,1fr)">'+tabs.map(function(t,i){return '<div class="st '+(STEP===i?'act':'')+'" onclick="STEP='+i+';render()">'+t+'</div>';}).join('')+'</div>'+
+    body;
+}
+render();
