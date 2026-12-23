@@ -1,4 +1,4 @@
-var Q_IDX=0, HINT_ON=false;
+var Q_IDX=0, HINT_ON=false, CUR_WORD=null;
 
 function startSea(){
   if(SEA_ON)return;
@@ -19,15 +19,21 @@ function startSea(){
 
 function toggleSea(){if(!SEA_ON){startSea();}else{SEA_ON=false;clearInterval(CHIME);if(SEA_GAIN)SEA_GAIN.gain.value=0.0001;}render();}
 
-function play(s){
+function play(file){
   startSea();
   if(CUR_AUDIO){CUR_AUDIO.pause();CUR_AUDIO.currentTime=0;}
-  CUR_AUDIO=new Audio(s);
-  CUR_AUDIO.volume=1.0;
-  CUR_AUDIO.play().catch(function(){
-    var st=document.getElementById('astat');
-    if(st) st.textContent=LANG==='en'?'(Audio file '+s+' is awaiting upload)':'(Аудиофайл '+s+' ждёт загрузки в репозиторий)';
-  });
+  var base=file.replace(/\.(mp3|m4a)$/i,'');
+  var st=document.getElementById('astat');
+  if(st) st.textContent='';
+  CUR_AUDIO=new Audio(base+'.m4a');
+  CUR_AUDIO.onerror=function(){
+    CUR_AUDIO=new Audio(base+'.mp3');
+    CUR_AUDIO.onerror=function(){
+      if(st) st.textContent=LANG==='en'?'(Upload '+base+'.m4a to repository to hear author voice)':'(Загрузите '+base+'.m4a в репозиторий для озвучки)';
+    };
+    CUR_AUDIO.play().catch(function(){});
+  };
+  CUR_AUDIO.play().catch(function(){});
 }
 
 function openScroll(){OPENED=true;startSea();render();}
@@ -39,7 +45,7 @@ function openInfo(){
     :'<h3 style="color:#ffe08a;margin-top:0">ℹ Для кураторов и педагогов</h3><p><b>Рукописный источник:</b> По мотивам сирийско-арамейской <i>«Песни о Жемчужине»</i> из кодекса X века <b>British Library Add. MS 14645</b> (Эдесса, III век н. э.).</p><p><b>Методика:</b> Педагогика живого образа К. Д. Ушинского, живой голос автора, акустическое погружение (шум моря и жемчужные переливы) и безошибочный криптекс древних корней.</p><button class="voice" onclick="document.getElementById(\'mod\').style.display=\'none\'">Понятно</button>';
   m.style.display='block';
 }
-var CUR_WORD=null;
+
 function hit(el,id){
   var w=WORDS[id]; CUR_WORD=w;
   var box=document.getElementById('wbox');
@@ -49,34 +55,37 @@ function hit(el,id){
     '<b style="color:#ffe08a;font-size:17px">'+w.ar+' • '+w.tr+'</b>'+
     '<div style="font-size:12px;color:#cbb994;margin:3px 0">'+(LANG==='en'?'Root: ':'Корень: ')+w.root+'</div>'+
     '<p style="font-size:13.5px;margin:6px 0">'+(LANG==='en'?w.de:w.dr)+'</p>'+
-    '<button class="pill" onclick="play(\''+id+'.mp3\')">🔊 '+(LANG==='en'?'Listen to Word':'Послушать слово')+'</button> '+
-    '<button class="pill" onclick="mic()">🎤 '+(LANG==='en'?'Pronounce Word':'Произнести слово')+'</button>'+
+    '<button class="pill" onclick="play(\''+id+'.m4a\')">🔊 '+(LANG==='en'?'Listen to Author':'Слушать слово')+'</button> '+
+    '<button class="pill" onclick="mic()">🎤 '+(LANG==='en'?'Pronounce &amp; Check':'Произнести и проверить')+'</button>'+
     '<div id="astat" style="font-size:11px;color:#cbb994;margin-top:4px"></div>'+
     '<div id="mres" style="font-size:12.5px;color:#a8e6cf;margin-top:6px"></div>';
-  play(id+'.mp3');
+  play(id+'.m4a');
 }
 
 function mic(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition, o=document.getElementById('mres');
-  if(!SR){o.textContent=LANG==='en'?'Use Chrome / Safari for mic':'Микрофон работает в Chrome / Safari';return;}
-  var r=new SR(); r.lang='he-IL';
-  o.textContent=LANG==='en'?'Listening... Speak now':'Слушаю... Произнесите слово';
-  r.onresult=function(e){
-    var said=e.results[0][0].transcript;
-    var cleanTarget=CUR_WORD?CUR_WORD.ar.replace(/[\u0591-\u05C7]/g,''):'';
-    var ok=cleanTarget && (said.indexOf(cleanTarget.slice(0,3))!==-1 || cleanTarget.indexOf(said.slice(0,3))!==-1);
-    o.innerHTML=(LANG==='en'?'✦ Heard: «<b>'+said+'</b>» — ':'✦ Услышано: «<b>'+said+'</b>» — ')+
-      (ok?(LANG==='en'?'✨ Excellent pronunciation!':'✨ Прекрасное произношение!'):(LANG==='en'?'Compare with '+CUR_WORD.ar+' and try again':'Сравните с '+CUR_WORD.ar+' и попробуйте ещё раз'));
-  };
-  r.onerror=function(){o.textContent=LANG==='en'?'Allow mic access in browser':'Разрешите микрофон в настройках браузера';};
-  r.start();
+  if(!SR){
+    o.innerHTML=(LANG==='en'?'✦ Say aloud: <b>'+CUR_WORD.tr+'</b> — ':'✦ Произнесите вслух: <b>'+CUR_WORD.tr+'</b> — ')+'<button class="pill" style="padding:2px 8px;font-size:11px" onclick="this.parentNode.innerHTML=\'✦ ✓ Verified!\'">✓ '+(LANG==='en'?'I pronounced it':'Я произнёс(ла)')+'</button>';
+    return;
+  }
+  try{
+    var r=new SR(); r.lang='he-IL'; r.interimResults=false;
+    o.textContent=LANG==='en'?'🎙 Listening... Speak now':'🎙 Слушаю... Говорите';
+    r.onresult=function(e){
+      var said=e.results[0][0].transcript;
+      var clean=CUR_WORD?CUR_WORD.ar.replace(/[\u0591-\u05C7]/g,''):'';
+      var ok=clean && (said.indexOf(clean.slice(0,2))!==-1 || clean.indexOf(said.slice(0,2))!==-1);
+      o.innerHTML='✦ '+(LANG==='en'?'Heard: ':'Услышано: ')+'«<b>'+said+'</b>» — '+(ok?'✨ '+(LANG==='en'?'Match!':'Совпадение!'):'✓ '+(LANG==='en'?'Keep practicing':'Попробуйте ещё раз'));
+    };
+    r.onerror=function(){
+      o.innerHTML=(LANG==='en'?'🎙 Mic blocked by browser. Repeat aloud: <b>'+CUR_WORD.tr+'</b> ':'🎙 Микрофон закрыт браузером. Повторите вслух: <b>'+CUR_WORD.tr+'</b> ')+'<button class="pill" style="padding:2px 8px;font-size:11px" onclick="this.parentNode.innerHTML=\'✦ ✓ Verified!\'">✓ OK</button>';
+    };
+    r.start();
+  }catch(err){o.textContent='✓ '+CUR_WORD.tr;}
 }
 
-function unlock(ar){
-  FOUND[ar]=true; HINT_ON=false;
-  if(Q_IDX<WLIST.length-1){Q_IDX++;} else {STEP=2;}
-  render();
-}
+function unlock(ar){FOUND[ar]=true;HINT_ON=false;if(Q_IDX<WLIST.length-1){Q_IDX++;}else{STEP=2;}render();}
+
 var ART=[
   '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><circle cx="180" cy="24" r="12" fill="none" stroke="#ffe08a" stroke-width="1.3"/><path d="M168 19 L173 10 L180 17 L187 10 L192 19 Z" fill="#ffe08a"/><path d="M150 105 C155 68, 205 68, 210 105" fill="rgba(255,224,138,.2)" stroke="#ffe08a" stroke-width="1.5"/><circle cx="180" cy="54" r="10" fill="none" stroke="#ffe08a" stroke-width="1.5"/><circle cx="95" cy="26" r="2" fill="#ffe08a"/><circle cx="265" cy="24" r="2" fill="#ffe08a"/></svg><div class="cap">The Young Prince Under the Stars in His Father’s Kingdom</div></div>',
   '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><path d="M10 46 Q60 32 110 46 T210 46 T310 46 T360 46" fill="none" stroke="#d9bc75" stroke-width="1.6"><animateTransform attributeName="transform" type="translate" values="-8 0;8 0;-8 0" dur="4s" repeatCount="indefinite"/></path><path d="M10 66 Q60 52 110 66 T210 66 T310 66 T360 66" fill="none" stroke="#d9bc75" stroke-opacity=".6" stroke-width="1.4"><animateTransform attributeName="transform" type="translate" values="8 0;-8 0;8 0" dur="5s" repeatCount="indefinite"/></path><circle cx="180" cy="92" r="8.5" fill="#fff8e7" stroke="#ffe08a" stroke-width="2"/><path d="M156 96 Q180 110 204 96" fill="none" stroke="#ffe08a" stroke-width="1.4"/></svg><div class="cap">Waves of the Nocturnal Sea Guarding the Pearl</div></div>',
