@@ -80,3 +80,41 @@ function downloadScrollCert(){
   x.fillStyle='#5c3e22'; x.font='24px Georgia,serif'; x.fillText('Author, Voice & Concept: Marta Vakhtina',600,1260); x.fillText('Atelier Lumière & Mer • 2026',600,1300);
   var a=document.createElement('a'); a.download='Hymn_of_the_Pearl_Scroll_'+name.replace(/\s+/g,'_')+'.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click();
 }
+function render(){
+  var en=LANG==='en', app=document.getElementById('app');
+  if(!OPENED){
+    app.innerHTML='<div style="text-align:center;padding:20px 8px">'+
+      '<div class="sub">British Library Syriac MS Add. 14645 • 3rd Century CE</div>'+
+      '<h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1>'+
+      '<p style="font-size:13.5px;color:#d9c49e;font-style:italic">'+(en?'Touch the sealed parchment scroll to unroll the ancient story':'Прикоснитесь к запечатанному свитку, чтобы развернуть древнюю притчу')+'</p>'+
+      '<div onclick="openScroll()" style="cursor:pointer;margin:20px auto;max-width:340px">'+
+        '<svg viewBox="0 0 360 140" style="width:100%;display:block"><rect x="30" y="36" width="300" height="68" rx="14" fill="#dfc599" stroke="#8c6239" stroke-width="2"/><rect x="16" y="28" width="18" height="84" rx="7" fill="#52351e" stroke="#d9bc75" stroke-width="1.5"/><rect x="326" y="28" width="18" height="84" rx="7" fill="#52351e" stroke="#d9bc75" stroke-width="1.5"/><rect x="166" y="35" width="28" height="70" fill="#7c2818"/><circle cx="180" cy="70" r="20" fill="#d9bc75" stroke="#fff8e7" stroke-width="2"/><text x="180" y="75" text-anchor="middle" fill="#362010" font-size="13" font-family="serif">ܡܪܓܢܝܬܐ</text></svg>'+
+        '<div class="voice" style="display:inline-block">'+(en?'✦ Unroll the Ancient Scroll ✦':'✦ Развернуть древний свиток ✦')+'</div>'+
+      '</div>'+
+      '<div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div>'+
+    '</div>';
+    return;
+  }
+  var unrolled='<div class="scene"><svg viewBox="0 0 360 145" style="width:100%;display:block"><rect x="24" y="6" width="312" height="133" rx="4" fill="#dfc599" stroke="#7d5630" stroke-width="1.5"/><rect x="11" y="3" width="16" height="139" rx="6" fill="#52351e" stroke="#d9bc75"/><rect x="333" y="3" width="16" height="139" rx="6" fill="#52351e" stroke="#d9bc75"/><text x="180" y="32" text-anchor="middle" fill="#362010" font-size="14.5" font-family="serif">ܟܕ ܛܠܝܐ ܗܘܝܬ ܒܒܝܬ ܐܒܝ</text><text x="180" y="60" text-anchor="middle" fill="#362010" font-size="14.5" font-family="serif">ܘܒܡܠܟܘܬܗ ܢܦܫܝ ܢܝܚܐ ܗܘܬ</text><text x="180" y="90" text-anchor="middle" fill="#7c2818" font-size="15.5" font-weight="bold" font-family="serif">ܡܪܓܢܝܬܐ ܚܕܐ ܕܒܝܡܐ</text><text x="180" y="118" text-anchor="middle" fill="#362010" font-size="14.5" font-family="serif">ܘܐܬܬ ܐܓܪܬܐ ܐܝܟ ܢܫܪܐ ܘܦܪܚܬ</text></svg><div class="cap">Unrolled Syriac Parchment • III Century CE</div></div>';
+  var body='';
+  if(STEP===0){
+    var p=PAGES[PG];
+    body=(PG===0?unrolled:'')+ART[PG]+'<div class="card"><div class="sub">'+(en?p.te:p.tr)+'</div><h2 style="color:#ffe08a;margin:4px 0;font-weight:normal">'+(en?p.ti_en:p.ti_ru)+'</h2>'+
+      '<button class="voice" onclick="play(\''+p.a+'\')">'+(en?'▶ Listen with Sea &amp; Pearls':'▶ Слушать с шумом моря и жемчужин')+'</button>'+
+      '<div class="txt">'+(en?p.he:p.hr)+'</div><div class="card" id="wbox" style="display:none;background:#070e1a"></div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">'+
+        '<button class="pill" onclick="PG--;render()" '+(PG===0?'disabled style="opacity:.3"':'')+'>'+(en?'← Prev':'← Назад')+'</button>'+
+        '<span style="font-size:12px;color:#9e864c">'+(PG+1)+' / '+PAGES.length+'</span>'+
+        (PG<PAGES.length-1?'<button class="pill" onclick="PG++;render()">'+(en?'Next →':'Вперёд →')+'</button>':'<button class="voice" style="margin:0" onclick="STEP=1;render()">'+(en?'Open Cryptex →':'Открыть Криптекс →')+'</button>')+
+      '</div></div>';
+  } else if(STEP===1){
+    var q=WLIST[Q_IDX];
+    var rings=WLIST.map(function(w){var ok=FOUND[w.ar];return '<span style="display:inline-block;padding:4px 8px;margin:2px;border-radius:6px;border:1px solid '+(ok?'#a8e6cf':'#c9a654')+';color:'+(ok?'#a8e6cf':'#ffe08a')+'">'+(ok?w.syr:'?')+'</span>';}).join('');
+    body='<div class="card"><div class="sub">'+(en?'Guided Syriac Cryptex • Seal '+(Q_IDX+1)+' of 6':'Безошибочный Криптекс • Печать '+(Q_IDX+1)+' из 6')+'</div><div>'+rings+'</div><div style="margin:10px 0">'+q.svg+'</div><p style="font-size:13.5px">'+(en?q.de:q.dr)+'</p><button class="pill" onclick="HINT_ON=true;render()">'+(en?'✦ Reveal Golden Key':'✦ Подсветить верный ключ')+'</button><div class="grid">'+WLIST.map(function(w){var match=w.ar===q.ar;return '<div class="tile" style="'+(HINT_ON&&match?'border:2px solid #a8e6cf;box-shadow:0 0 14px rgba(168,230,207,.4)':'')+'" onclick="'+(match?'unlock(\''+w.ar+'\')':'HINT_ON=true;render()')+'"><div style="color:#ffe08a;font-size:18px">'+w.syr+' • '+w.ar+'</div><div style="font-size:11px;color:#cbb994">Root: '+w.root+'</div></div>';}).join('')+'</div></div>';
+  } else {
+    body='<div class="card" style="border:1.5px solid #ffe08a"><div class="sub">'+(en?'Royal Scroll Certificate':'Именная грамота-свиток')+'</div><h2 style="color:#ffe08a">✦ ܡܪܓܢܝܬܐ • מַרְגָּנִיתָא ✦</h2><p style="font-size:13.5px">'+(en?'Enter your name to inscribe and download your personal Pearl Keeper Scroll:':'Впишите ваше имя, чтобы создать и скачать именную грамоту-свиток:')+'</p><input id="gname" placeholder="'+(en?'Your Name / Ваше имя':'Ваше имя / Your Name')+'" style="width:82%;padding:10px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:15px;text-align:center;margin-bottom:10px"><br><button class="voice" onclick="downloadScrollCert()">📜 '+(en?'Download Inscribed Scroll (JPG)':'Скачать именную грамоту-свиток')+'</button><div style="font-size:11.5px;color:#d9bc75;margin-top:10px">Marta Vakhtina • Atelier Lumière &amp; Mer • British Library MS Add. 14645</div></div>';
+  }
+  var tabs=en?['1. Story','2. Cryptex','3. Scroll Seal']:['1. История','2. Криптекс','3. Грамота'];
+  app.innerHTML='<div class="bar"><button class="pill '+(SEA_ON?'on':'')+'" onclick="toggleSea()">'+(en?(SEA_ON?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls'):(SEA_ON?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг'))+'</button><button class="pill" onclick="openInfo()">ℹ '+(en?'Curators':'Кураторам')+'</button><div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div></div><div class="sub">British Library MS Add. 14645 • Interactive Heritage</div><h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1><div class="steps" style="grid-template-columns:repeat(3,1fr)">'+tabs.map(function(t,i){return '<div class="st '+(STEP===i?'act':'')+'" onclick="STEP='+i+';render()">'+t+'</div>';}).join('')+'</div>'+body;
+}
+render();
