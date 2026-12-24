@@ -1,4 +1,5 @@
-var AI_URL='https://workers.dev';
+var AI_URL='https://wild-cloud-24ff.'+'mrtvhtn.workers.dev';
+
 
 var CHAT=[
   {role:'keeper',syr:'ܫܠܡܐ ܠܟ ܐܚܝ ܒܒܝܬ ܐܒܝ',tr:'Shlomo lokh, akhi, b-Bayt Avi',
