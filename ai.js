@@ -1,6 +1,5 @@
 var AI_URL='https://wild-cloud-24ff.'+'mrtvhtn.workers.dev';
 
-
 var CHAT=[
   {role:'keeper',syr:'ܫܠܡܐ ܠܟ ܐܚܝ ܒܒܝܬ ܐܒܝ',tr:'Shlomo lokh, akhi, b-Bayt Avi',
    en:'Peace be upon you, seeker! I am the Keeper of the Edessa Scroll. Ask me anything — about the Pearl, ancient Edessa, Aramaic roots, or the journey of the soul.',
@@ -33,7 +32,7 @@ function askKeeper(preset){
   .then(function(r){return r.json();})
   .then(function(d){
     CHAT.pop();
-    var ans=d.reply||(LANG==='en'?'The scroll is silent for a moment. Try again.':'Свиток на миг замолчал. Попробуйте спросить ещё раз.');
+    var ans=d.reply||(d.error?'AI Note: '+d.error:'The scroll is silent for a moment.');
     CHAT.push({role:'keeper',syr:'ܡܪܓܢܝܬܐ',tr:'Edessa Scroll • Live AI',en:ans,ru:ans});
     render();
   })
