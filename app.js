@@ -85,3 +85,35 @@ function mic(){
 }
 
 function unlock(ar){FOUND[ar]=true;HINT_ON=false;if(Q_IDX<WLIST.length-1){Q_IDX++;}else{STEP=2;}render();}
+var ART=[
+  '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><circle cx="180" cy="24" r="12" fill="none" stroke="#ffe08a" stroke-width="1.3"/><path d="M168 19 L173 10 L180 17 L187 10 L192 19 Z" fill="#ffe08a"/><path d="M150 105 C155 68, 205 68, 210 105" fill="rgba(255,224,138,.2)" stroke="#ffe08a" stroke-width="1.5"/><circle cx="180" cy="54" r="10" fill="none" stroke="#ffe08a" stroke-width="1.5"/><circle cx="95" cy="26" r="2" fill="#ffe08a"/><circle cx="265" cy="24" r="2" fill="#ffe08a"/></svg><div class="cap">The Young Prince Under the Stars in His Father’s Kingdom</div></div>',
+  '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><path d="M10 46 Q60 32 110 46 T210 46 T310 46 T360 46" fill="none" stroke="#d9bc75" stroke-width="1.6"><animateTransform attributeName="transform" type="translate" values="-8 0;8 0;-8 0" dur="4s" repeatCount="indefinite"/></path><path d="M10 66 Q60 52 110 66 T210 66 T310 66 T360 66" fill="none" stroke="#d9bc75" stroke-opacity=".6" stroke-width="1.4"><animateTransform attributeName="transform" type="translate" values="8 0;-8 0;8 0" dur="5s" repeatCount="indefinite"/></path><circle cx="180" cy="92" r="8.5" fill="#fff8e7" stroke="#ffe08a" stroke-width="2"/><path d="M156 96 Q180 110 204 96" fill="none" stroke="#ffe08a" stroke-width="1.4"/></svg><div class="cap">Waves of the Nocturnal Sea Guarding the Pearl</div></div>',
+  '<div class="scene"><svg viewBox="0 0 360 115" style="width:100%;display:block"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="3s" repeatCount="indefinite"/><path d="M115 48 Q155 15 180 44 Q205 15 245 48" fill="none" stroke="#fff8e7" stroke-width="2.2"/><rect x="164" y="49" width="32" height="17" rx="2" fill="#dfc599" stroke="#ffe08a" stroke-width="1.3"/><circle cx="180" cy="57" r="2.5" fill="#9c2b1b"/></g><path d="M40 96 Q180 80 320 96" fill="none" stroke="#d9bc75" stroke-opacity=".5" stroke-width="1.3"/></svg><div class="cap">The White Bird Flying with the Awakening Scroll</div></div>'
+];
+
+function downloadScrollCert(){
+  var name=(document.getElementById('gname').value||'Keeper of the Pearl').trim();
+  var c=document.createElement('canvas'); c.width=1200; c.height=1600; var x=c.getContext('2d');
+  x.fillStyle='#070e1a'; x.fillRect(0,0,1200,1600);
+  x.fillStyle='#52351e'; x.strokeStyle='#d9bc75'; x.lineWidth=4;
+  x.fillRect(90,90,1020,44); x.strokeRect(90,90,1020,44); x.fillRect(90,1466,1020,44); x.strokeRect(90,1466,1020,44);
+  var g=x.createLinearGradient(120,134,1080,1466); g.addColorStop(0,'#efe0c4'); g.addColorStop(0.5,'#dfc599'); g.addColorStop(1,'#cbb082');
+  x.fillStyle=g; x.fillRect(125,134,950,1332); x.strokeStyle='#8c6239'; x.lineWidth=3; x.strokeRect(150,160,900,1280);
+  x.fillStyle='rgba(92,62,34,0.12)'; x.font='30px serif'; x.textAlign='center';
+  var orig=['ܟܕ ܛܠܝܐ ܗܘܝܬ ܒܒܝܬ ܐܒܝ','ܘܒܡܠܟܘܬܗ ܢܦܫܝ ܢܝܚܐ ܗܘܬ','ܡܪܓܢܝܬܐ ܚܕܐ ܕܒܝܡܐ','ܘܐܬܬ ܐܓܪܬܐ ܐܝܟ ܢܫܪܐ ܘܦܪܚܬ'];
+  for(var r=0;r<18;r++){ x.fillText(orig[r%4],600,220+r*68); }
+  x.strokeStyle='#7c2818'; x.lineWidth=4;
+  x.beginPath(); x.moveTo(490,340); x.bezierCurveTo(510,240,690,240,710,340); x.bezierCurveTo(660,390,540,390,490,340); x.stroke();
+  var pg=x.createRadialGradient(590,315,5,600,325,38); pg.addColorStop(0,'#ffffff'); pg.addColorStop(1,'#e6d5b8');
+  x.fillStyle=pg; x.beginPath(); x.arc(600,325,36,0,Math.PI*2); x.fill(); x.stroke();
+  x.fillStyle='#5c3e22'; x.font='26px Georgia,serif'; x.fillText('BRITISH LIBRARY MS ADD. 14645 • HERITAGE SCROLL',600,450);
+  x.fillStyle='#7c2818'; x.font='bold 52px serif'; x.fillText('ܡܪܓܢܝܬܐ  •  מַרְגָּנִיתָא',600,540);
+  x.fillStyle='#2c1a0e'; x.font='bold 46px Georgia,serif'; x.fillText('CERTIFICATE OF THE PEARL KEEPER',600,630);
+  x.font='italic 30px Georgia,serif'; x.fillStyle='#4a3219'; x.fillText('This ancient scroll is hereby inscribed for',600,720);
+  x.fillStyle='#7c2818'; x.font='bold 58px Georgia,serif'; x.fillText(name,600,820);
+  x.strokeStyle='#8c6239'; x.lineWidth=2; x.beginPath(); x.moveTo(300,845); x.lineTo(900,845); x.stroke();
+  x.fillStyle='#2c1a0e'; x.font='28px Georgia,serif'; x.fillText('For awakening the Classical Syriac-Aramaic roots',600,930); x.fillText('and completing the living mystery of',600,975);
+  x.font='italic bold 34px Georgia,serif'; x.fillText('«The Hymn of the Pearl» (Edessa, 3rd Century CE)',600,1035);
+  x.fillStyle='#5c3e22'; x.font='24px Georgia,serif'; x.fillText('Author, Voice & Concept: Marta Vakhtina • 2026',600,1275);
+  var a=document.createElement('a'); a.download='Hymn_of_the_Pearl_Scroll_'+name.replace(/\s+/g,'_')+'.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click();
+}
