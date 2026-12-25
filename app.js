@@ -134,13 +134,28 @@ function render(){
     body='<div class="card"><div class="sub">'+(en?'Syriac-Aramaic Cryptex • Seal '+(Q_IDX+1)+' of 6':'Арамейский Криптекс • Печать '+(Q_IDX+1)+' из 6')+'</div><div>'+rings+'</div><div style="margin:10px 0">'+q.svg+'</div><p style="font-size:13.5px">'+(en?q.de:q.dr)+'</p><div class="grid">'+WLIST.map(function(w){var match=w.ar===q.ar;return '<div class="tile" onclick="'+(match?'unlock(\''+w.ar+'\')':'FOUND={};Q_IDX=0;STEP=0;PG=0;render()')+'"><div style="color:#ffe08a;font-size:18px">'+w.syr+' • '+w.ar+'</div><div style="font-size:11px;color:#cbb994">Root: '+w.root+'</div></div>';}).join('')+'</div></div>';
   } else if(STEP===2){
     body='<div class="card" style="border:1.5px solid #ffe08a"><div class="sub">'+(en?'Royal Scroll Certificate':'Именная грамота-свиток')+'</div><h2 style="color:#ffe08a">✦ ܡܪܓܢܝܬܐ • מַרְגָּנִיתָא ✦</h2><p style="font-size:13.5px">'+(en?'Enter your name to inscribe and download your personal Pearl Keeper Scroll:':'Впишите ваше имя, чтобы создать и скачать именную грамоту-свиток:')+'</p><input id="gname" placeholder="'+(en?'Your Name / Ваше имя':'Ваше имя / Your Name')+'" style="width:82%;padding:10px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:15px;text-align:center;margin-bottom:10px"><br><button class="voice" onclick="downloadScrollCert()">📜 '+(en?'Download Inscribed Scroll (JPG)':'Скачать именную грамоту-свиток')+'</button><div style="font-size:11.5px;color:#d9bc75;margin-top:10px">Marta Vakhtina • 2026 • British Library MS Add. 14645</div></div>';
-  } else {
-    var msgs=CHAT.map(function(m){
-      if(m.role==='user') return '<div style="text-align:right;margin:8px 0"><span style="display:inline-block;background:rgba(201,166,84,.25);border:1px solid #c9a654;padding:8px 12px;border-radius:12px;color:#fff;font-size:13.5px">'+m.text+'</span></div>';
-      return '<div style="text-align:left;margin:8px 0;background:#070e1a;border:1px solid rgba(201,166,84,.5);padding:10px 12px;border-radius:12px"><div style="font-size:18px;color:#ffe08a">'+m.syr+'</div><div style="font-size:11.5px;color:#d9bc75;font-style:italic;margin-bottom:4px">'+m.tr+'</div><div style="font-size:13.5px;color:#f2ece1">'+(en?m.en:m.ru)+'</div></div>';
+  
+      } else {
+    var msgs=CHAT.map(function(m,idx){
+      if(m.role==='user'){
+        return '<div style="text-align:right;margin:8px 0"><span style="display:inline-block;background:rgba(201,166,84,.25);border:1px solid #c9a654;padding:8px 12px;border-radius:12px;color:#fff;font-size:13.5px">'+m.text+'</span></div>';
+      }
+      var t=en?m.en:m.ru;
+      return '<div style="text-align:left;margin:8px 0;background:#070e1a;border:1px solid rgba(201,166,84,.5);padding:10px 12px;border-radius:12px">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;color:#ffe08a">'+m.syr+'</span><button class="pill" style="padding:2px 8px;font-size:11px" onclick="speakByIdx('+idx+')">🔊</button></div>'
+        +'<div style="font-size:11.5px;color:#d9bc75;font-style:italic;margin-bottom:4px">'+m.tr+'</div>'
+        +'<div style="font-size:13.5px;color:#f2ece1">'+t+'</div></div>';
     }).join('');
     var chips=en?['About the Pearl','The Robe of Light','The White Bird','The Deep Sea']:['О Жемчужине','Одеяние Света','Белая Птица','Глубокое Море'];
-    body='<div class="card"><div class="sub">'+(en?'AI Keeper of Edessa • Classical Syriac Dialogue':'ИИ-Хранитель Эдессы • Диалог на арамейском')+'</div><div style="max-height:260px;overflow-y:auto;padding-right:4px">'+msgs+'</div><div style="margin:8px 0">'+chips.map(function(c){return '<button class="pill" style="margin:2px;font-size:11px" onclick="askKeeper(\''+c+'\')">'+c+'</button>';}).join('')+'</div><div style="display:flex;gap:6px;margin-top:6px"><input id="kinput" placeholder="'+(en?'Ask the Keeper...':'Спросите Хранителя...')+'" onkeydown="if(event.key===\'Enter\')askKeeper()" style="flex:1;padding:9px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:13.5px"><button class="voice" style="margin:0;padding:8px 14px" onclick="askKeeper()">➤</button></div></div>';
+    body='<div class="card"><div class="sub">'+(en?'AI Keeper of Edessa • Voice &amp; Text Dialogue':'ИИ-Хранитель Эдессы • Голосовой и текстовый диалог')+'</div>'
+      +'<div style="max-height:250px;overflow-y:auto;padding-right:4px">'+msgs+'</div>'
+      +'<div id="kstat" style="font-size:11.5px;color:#a8e6cf;margin:4px 0"></div>'
+      +'<div style="margin:6px 0">'+chips.map(function(c){return '<button class="pill" style="margin:2px;font-size:11px" onclick="askKeeper(\''+c+'\')">'+c+'</button>';}).join('')+'</div>'
+      +'<div style="display:flex;gap:6px;margin-top:6px">'
+      +'<button class="pill" onclick="voiceAsk()" title="Speak">🎙</button>'
+      +'<input id="kinput" placeholder="'+(en?'Speak or write...':'Скажите или напишите...')+'" onkeydown="if(event.key===\'Enter\')askKeeper()" style="flex:1;padding:9px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:13.5px">'
+      +'<button class="voice" style="margin:0;padding:8px 14px" onclick="askKeeper()">➤</button>'
+      +'</div></div>';
   }
   var tabs=en?['1. Story','2. Cryptex','3. Scroll Seal','4. AI Keeper']:['1. История','2. Криптекс','3. Грамота','4. Хранитель'];
   app.innerHTML='<div class="bar"><button class="pill '+(SEA_ON?'on':'')+'" onclick="toggleSea()">'+(en?(SEA_ON?'🌊 Sea & Pearls: ON':'🌊 Sea & Pearls'):(SEA_ON?'🌊 Море и жемчуг: ВКЛ':'🌊 Море и жемчуг'))+'</button><button class="pill" onclick="openInfo()">ℹ '+(en?'Curators':'Кураторам')+'</button><div><button class="pill '+(en?'on':'')+'" onclick="LANG=\'en\';render()">EN</button> <button class="pill '+(!en?'on':'')+'" onclick="LANG=\'ru\';render()">RU</button></div></div><div class="sub">British Library MS Add. 14645 • Interactive Heritage</div><h1>'+(en?'The Hymn of the Pearl':'Песнь о Жемчужине')+'</h1><div class="steps" style="grid-template-columns:repeat(4,1fr)">'+tabs.map(function(t,i){return '<div class="st '+(STEP===i?'act':'')+'" onclick="STEP='+i+';render()">'+t+'</div>';}).join('')+'</div>'+body;
