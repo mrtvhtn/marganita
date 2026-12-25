@@ -135,7 +135,7 @@ function render(){
   } else if(STEP===2){
     body='<div class="card" style="border:1.5px solid #ffe08a"><div class="sub">'+(en?'Royal Scroll Certificate':'Именная грамота-свиток')+'</div><h2 style="color:#ffe08a">✦ ܡܪܓܢܝܬܐ • מַרְגָּנִיתָא ✦</h2><p style="font-size:13.5px">'+(en?'Enter your name to inscribe and download your personal Pearl Keeper Scroll:':'Впишите ваше имя, чтобы создать и скачать именную грамоту-свиток:')+'</p><input id="gname" placeholder="'+(en?'Your Name / Ваше имя':'Ваше имя / Your Name')+'" style="width:82%;padding:10px;border-radius:8px;border:1px solid #c9a654;background:#070e1a;color:#ffe08a;font-family:Georgia,serif;font-size:15px;text-align:center;margin-bottom:10px"><br><button class="voice" onclick="downloadScrollCert()">📜 '+(en?'Download Inscribed Scroll (JPG)':'Скачать именную грамоту-свиток')+'</button><div style="font-size:11.5px;color:#d9bc75;margin-top:10px">Marta Vakhtina • 2026 • British Library MS Add. 14645</div></div>';
   } else {
-    var list=window.CHAT||[{role:'keeper',syr:'ܫܠܡܐ',tr:'Shlomo',en:'Peace be upon you!',ru:'Мир тебе!'}];
+   var list=window.CHAT||[{role:'keeper',syr:'ܫܠܡܐ',tr:'Shlomo',en:'Peace be upon you!',ru:'Мир тебе!'}];
     var msgs=list.map(function(m,idx){
       if(m.role==='user'){return '<div style="text-align:right;margin:8px 0"><span style="display:inline-block;background:rgba(201,166,84,.25);border:1px solid #c9a654;padding:8px 12px;border-radius:12px;color:#fff;font-size:13.5px">'+m.text+'</span></div>';}
       var t=en?m.en:m.ru;
