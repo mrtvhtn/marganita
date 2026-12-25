@@ -6,6 +6,22 @@ var CHAT=[
    ru:'Мир тебе, путник! Я — Хранитель Эдесского свитка. Спроси меня о чём угодно — о Жемчужине, древней Эдессе, арамейских корнях или пути души.'}
 ];
 
+function speakNeural(text){
+  fetch(AI_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({tts:text})
+  })
+  .then(function(r){return r.json();})
+  .then(function(d){
+    if(d.audio){
+      if(CUR_AUDIO){CUR_AUDIO.pause();}
+      CUR_AUDIO=new Audio('data:audio/mp3;base64,'+d.audio);
+      CUR_AUDIO.play().catch(function(){});
+    }
+  }).catch(function(){});
+}
+
 function voiceAsk(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition, st=document.getElementById('kstat');
   if(!SR){if(st)st.textContent=LANG==='en'?'Use Chrome / Safari for voice chat':'Для голосового ввода откройте в Chrome или Safari';return;}
@@ -35,6 +51,7 @@ function askKeeper(preset){
     var ans=d.reply||(d.error?'AI Note: '+d.error:'The scroll is silent for a moment.');
     CHAT.push({role:'keeper',syr:'ܡܪܓܢܝܬܐ',tr:'Edessa Scroll • Live AI',en:ans,ru:ans});
     render();
+    speakNeural(ans);
   })
   .catch(function(){
     CHAT.pop();
